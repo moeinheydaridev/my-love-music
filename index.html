@@ -315,6 +315,15 @@ button {
       <span class="arrow">‹</span>
     </button>
 
+    <button class="card" onclick="showPage('thankyou')">
+    <div class="card-icon">🍊</div>
+    <div class="card-content">
+        <h3>04 — A Little Thank You</h3>
+        <p>برای تمام خوبی‌هات...</p>
+    </div>
+    <div class="arrow">←</div>
+</button>
+
   </div>
 
   <div class="footer">
@@ -414,6 +423,29 @@ button {
 
 </section>
 
+ <!-- Thank You Page -->
+<section class="page" id="thankyou">
+
+    <h1 class="section-title">A Little Thank You 🍊</h1>
+
+    <div class="content-box">
+        <h2>برای نارنگی کوچولوی من ❤️</h2>
+
+        <p class="placeholder">
+            چند حرف از ته قلبم، فقط برای تو...
+        </p>
+
+        <div id="thankYouContent" class="letter-text">
+            در حال باز کردن حرف‌های دلم...
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="showPage('menu')">
+        بازگشت به منو
+    </button>
+
+</section>
+
 <script>
     
 function showPage(pageId) {
@@ -442,6 +474,21 @@ fetch('./letter.txt')
     .catch(error => {
         document.getElementById('letterContent').innerText =
             'فعلاً امکان نمایش نامه وجود ندارد ❤️';
+    });
+
+    fetch('./thank-you.txt')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Thank you file not found');
+        }
+        return response.text();
+    })
+    .then(text => {
+        document.getElementById('thankYouContent').innerText = text;
+    })
+    .catch(error => {
+        document.getElementById('thankYouContent').innerText =
+            'فعلاً امکان نمایش این متن وجود ندارد ❤️';
     });
 
 </script>
